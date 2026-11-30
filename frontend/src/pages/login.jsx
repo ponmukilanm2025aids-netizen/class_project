@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import API from "../components/formschema/api";
 function Login(){
       //const[email, setEmail] = useState("");
   //const[password, setPassword] = useState("");
       const location=useLocation();
   const navigate=useNavigate();
   const [logindata,setLogindata]=useState({
-    username:"",
+    email:"",
     password:""
   })
   function handlechange (e) {
@@ -16,15 +17,19 @@ function Login(){
       [e.target.name]:e.target.value})
   }
 
-  const handleSubmit=(Event)=>{
+  const handleSubmit=async(Event)=>{
     Event.preventDefault();
-    const registerdata=location.state
-    if(registerdata.name===logindata.username&&registerdata.password===logindata.password){
-      console.log("if success")
-      navigate("/dashboard",{state:logindata})
-    }else{
-      console.log("invalid")
+   try{
+    const response= await API.post("/api/users/login",logindata)
+    if (response.data.success===true){
+      alert("login success");
+      navigate("/dashboard",{state:response.data.user})
+
     }
+
+   }catch(error){
+    console.log(error.response.data)
+   }
 
 
   }
@@ -37,12 +42,12 @@ function Login(){
         <input type="email" required placeholder="Enter your email" value={email} onChange={(param) => setEmail(param.target.value)} />
         <input type="password" required placeholder="Enter your password" value={password} onChange={(param) => setPassword(param.target.value)} />
         <button type="sumbit" onClick={()=>print()}>sumbit</button>} */
-        <div className="min-h-screen flex items-center align-center ">
+        <div className="min-h-screen flex items-center justify-center  ">
           <div className="bg-blue-200 p-8 rounded-2xl shadow-lg w-full max-w-md">
             <h1 className="text-2xl text-center font-bold mb-4">Login to your Account</h1>
       <form onSubmit={handleSubmit}>
         <label className="block text-sm font-medium text-gray">Enter Your Username</label>
-        <input type="text" required placeholder="Enter your username" name="username" onChange={handlechange} />
+        <input type="email" required placeholder="Enter your email" name="email"  onChange={handlechange} />
         <input type="password" required placeholder="Enter your password" name="password" onChange={handlechange} />
         <button type="submit" >submit</button>
       </form>

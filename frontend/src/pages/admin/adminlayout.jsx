@@ -4,7 +4,7 @@ function Admin() {
     return (
         <div>
             <nav>
-                <Link to={"/adminlayout/dashboard"}>Dashboard</Link>
+                <Link to={"/adminlayout/admindashboard"}>Dashboard</Link>
                 <Link to={"/adminlayout/userDetails"}>Userdetails</Link>
                 <Link to={"/adminlayout/settings"}>Settings</Link>
             </nav>

@@ -46,7 +46,7 @@ function Login(){
           <div className="bg-blue-200 p-8 rounded-2xl shadow-lg w-full max-w-md">
             <h1 className="text-2xl text-center font-bold mb-4">Login to your Account</h1>
       <form onSubmit={handleSubmit}>
-        <label className="block text-sm font-medium text-gray">Enter Your Username</label>
+        <label className="block text-sm font-medium text-gray- text-center">Enter Your Email</label>
         <input type="email" required placeholder="Enter your email" name="email"  onChange={handlechange} />
         <input type="password" required placeholder="Enter your password" name="password" onChange={handlechange} />
         <button type="submit" >submit</button>

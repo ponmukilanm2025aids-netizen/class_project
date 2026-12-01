@@ -9,7 +9,7 @@ import Team from "./pages/team"
 import Dashboard from "./pages/dashboard"
 import Register from "./pages/register"
 import Admin from "./pages/admin/adminlayout"
-import Admindashboard from "./pages/admin/dashboard"
+import Admindashboard from "./pages/admin/admindashboard"
 import Adminsettings from "./pages/admin/settings"
 import Userdetails from "./pages/admin/userDetails"
 
@@ -27,7 +27,7 @@ function App(){
     <Route path="/team" element={<Team/>}/>
     <Route path="/register" element={<Register/>}/>
     <Route path="/adminlayout" element={<Admin/>}>
-    <Route path="dashboard" element={<Admindashboard/>}/>
+    <Route path="admindashboard" element={<Admindashboard/>}/>
     <Route path="userDetails" element={<Userdetails/>}/>
     <Route path="settings" element={<Adminsettings/>}/>
      </Route>

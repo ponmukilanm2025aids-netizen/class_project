@@ -7,9 +7,10 @@ const dotenv = require("dotenv")
 dotenv.config()
 connectDB()
 
-const userRoutes = require("./routes/userRoutes")
+const userRoutes = require("./routes/userroutes")
 const authRoutes=require("./routes/authroutes")
 const errorhand=require("./middleware/errorhandlingmiddleware")
+const limiter=require("./middleware/ratelimitmidddleware")
 const app = express()
 
 const allowedorgins=[
@@ -31,9 +32,8 @@ const corsOptions={
 }
 app.use(cors(corsOptions))
 app.use(express.json())
-
-app.use("/api/users", userRoutes);
-app.use("/api/auth", authRoutes);
+app.use("/api/users",limiter, userRoutes);
+app.use("/api/auth", limiter,authRoutes);
 app.use(errorhand)
 
 app.listen(5001,()=>{

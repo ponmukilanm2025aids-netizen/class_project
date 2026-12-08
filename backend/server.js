@@ -14,7 +14,8 @@ const limiter=require("./middleware/ratelimitmidddleware")
 const app = express()
 
 const allowedorgins=[
-    "http://localhost:5173"
+    "http://localhost:5173",
+    "class-project-puce.vercel.app"
 ]
 const corsOptions={
     origin: function(origin,callback){

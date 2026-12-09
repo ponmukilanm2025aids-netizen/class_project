@@ -7,7 +7,7 @@ const dotenv = require("dotenv")
 dotenv.config()
 connectDB()
 
-const userRoutes = require("./routes/userroutes")
+const userRoutes = require("./routes/userRoutes")
 const authRoutes=require("./routes/authroutes")
 const error=require("./middleware/errorhandlingmiddleware")
 const limiter=require("./middleware/ratelimitmidddleware")

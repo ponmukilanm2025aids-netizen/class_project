@@ -17,7 +17,7 @@ function Register(){
        try{
               const response= await API.post("api/auth/register",data)
               if(response.data.success===true){
-                alert("register succes")
+                alert("register succes.")
                 navigate("/")
               }else{
                 console.log(response.data)

@@ -9,13 +9,13 @@ connectDB()
 
 const userRoutes = require("./routes/userroutes")
 const authRoutes=require("./routes/authroutes")
-const errorhand=require("./middleware/errorhandlingmiddleware")
+const error=require("./middleware/errorhandlingmiddleware")
 const limiter=require("./middleware/ratelimitmidddleware")
 const app = express()
 
 const allowedorgins=[
     "http://localhost:5173",
-    "class-project-puce.vercel.app"
+    "https://class-project-puce.vercel.app"
 ]
 const corsOptions={
     origin: function(origin,callback){
@@ -35,7 +35,7 @@ app.use(cors(corsOptions))
 app.use(express.json())
 app.use("/api/users",limiter, userRoutes);
 app.use("/api/auth", limiter,authRoutes);
-app.use(errorhand)
+app.use(error)
 
 app.listen(5001,()=>{
     console.log("Server is running on port 5001")

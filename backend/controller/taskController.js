@@ -26,7 +26,7 @@ const createTask=async(req,res)=>{
       assignedTo,
       priority,
       dueDate,
-      createdBy: req.user._id,
+      createdBy: req.user.id,
     });
 
     res.status(201).json({

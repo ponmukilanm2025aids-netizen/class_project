@@ -5,7 +5,7 @@ import Tasks from "./pages/tasks"
 import Calendar from "./pages/calendar"
 import Client from "./pages/client"
 import Settings from "./pages/settings"
-import Team from "./pages/team"
+import Teams from "./pages/team"
 import Dashboard from "./pages/dashboard"
 import Register from "./pages/register"
 import Admin from "./pages/admin/adminlayout"
@@ -24,7 +24,7 @@ function App(){
     <Route path="/client" element={<Client/>}/>
     <Route path="/dashboard" element={<Dashboard/>}/>
     <Route path="/settings" element={<Settings/>}/>
-    <Route path="/team" element={<Team/>}/>
+    <Route path="/team" element={<Teams/>}/>
     <Route path="/register" element={<Register/>}/>
     <Route path="/adminlayout" element={<Admin/>}>
     <Route path="admindashboard" element={<Admindashboard/>}/>

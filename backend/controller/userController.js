@@ -6,11 +6,11 @@ const { GetObjectCommand } = require("@aws-sdk/client-s3");
 const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
 const getusers=async(req,res)=>{
     try{
-    const user=await User.find().select("-password");
+    const users=await User.find().select("-password");
     res.status(200).json({
         success:true,
         message:"data fetched",
-        data:user
+        data:users
 
     })
 

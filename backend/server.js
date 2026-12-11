@@ -13,6 +13,7 @@ const taskRoutes=require("./routes/taskRoutes")
 const error=require("./middleware/errorhandlingmiddleware")
 const limiter=require("./middleware/ratelimitmidddleware")
 const teamRoutes = require("./routes/teamRoutes");
+const projectRoutes = require("./routes/projectRoutes");
 const app = express()
 
 const allowedorgins=[
@@ -37,8 +38,9 @@ app.use(cors(corsOptions))
 app.use(express.json())
 app.use("/api/users",limiter, userRoutes);
 app.use("/api/auth", limiter,authRoutes);
-app.use("/api/tasks",limiter,taskRoutes)
+app.use("/api/tasks",taskRoutes)
 app.use("/api/teams", teamRoutes);
+app.use("/api/projects", projectRoutes);
 app.use(error)
 
 app.listen(5001,()=>{

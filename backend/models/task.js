@@ -9,6 +9,12 @@ const taskSchema = new mongoose.Schema(
       trim: true,
     },
 
+    project: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Project",
+      required: [true, "Project is required"],
+    },
+
     title: {
       type: String,
       required: [true, "Task title is required"],
@@ -19,18 +25,6 @@ const taskSchema = new mongoose.Schema(
       type: String,
       trim: true,
       default: "",
-    },
-
-    department: {
-      type: String,
-      enum: [
-        "Housekeeping",
-        "Reception",
-        "Kitchen",
-        "Maintenance",
-        "Security",
-      ],
-      required: true,
     },
 
     assignedTo: {
@@ -72,4 +66,4 @@ const taskSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("Task", taskSchema);
+module.exports = mongoose.models.Task || mongoose.model("Task", taskSchema);

@@ -6,7 +6,8 @@ const TaskTable = ({
   onEdit,
   onDelete,
   onStatusChange,
-  onView
+  onView,
+  isAdmin = false,
 }) => {
   // Priority badge colors
   const getPriorityColor = (priority) => {
@@ -58,8 +59,8 @@ const TaskTable = ({
 
           <tr>
             <th className="px-5 py-3 text-left">Task ID</th>
+            <th className="px-5 py-3 text-left">Project</th>
             <th className="px-5 py-3 text-left">Title</th>
-            <th className="px-5 py-3 text-left">Department</th>
             <th className="px-5 py-3 text-left">Assigned To</th>
             <th className="px-5 py-3 text-left">Priority</th>
             <th className="px-5 py-3 text-left">Status</th>
@@ -97,14 +98,23 @@ const TaskTable = ({
                   {task.taskId}
                 </td>
 
+                {/* Project */}
+                <td className="px-5 py-4 text-sm text-gray-700">
+                  {task.project ? (
+                    <span>
+                      <span className="font-medium text-blue-600">
+                        {task.project.projectId}
+                      </span>{" "}
+                      - {task.project.name}
+                    </span>
+                  ) : (
+                    <span className="text-gray-400">No Project</span>
+                  )}
+                </td>
+
                 {/* Title */}
                 <td className="px-5 py-4 font-medium">
                   {task.title}
-                </td>
-
-                {/* Department */}
-                <td className="px-5 py-4">
-                  {task.department}
                 </td>
 
                 {/* Assigned Employee */}
@@ -177,25 +187,29 @@ const TaskTable = ({
                          <FaEye />
                                </button>
 
-                    {/* Edit Button */}
-                    <button
-                      type="button"
-                      onClick={() => onEdit(task)}
-                      className="text-blue-600 hover:text-blue-800"
-                      title="Edit Task"
-                    >
-                      <FaEdit size={18} />
-                    </button>
+                    {isAdmin && (
+                      <>
+                        {/* Edit Button */}
+                        <button
+                          type="button"
+                          onClick={() => onEdit(task)}
+                          className="text-blue-600 hover:text-blue-800"
+                          title="Edit Task"
+                        >
+                          <FaEdit size={18} />
+                        </button>
 
-                    {/* Delete Button */}
-                    <button
-                      type="button"
-                      onClick={() => onDelete(task._id)}
-                      className="text-red-600 hover:text-red-800"
-                      title="Delete Task"
-                    >
-                      <FaTrash size={18} />
-                    </button>
+                        {/* Delete Button */}
+                        <button
+                          type="button"
+                          onClick={() => onDelete(task._id)}
+                          className="text-red-600 hover:text-red-800"
+                          title="Delete Task"
+                        >
+                          <FaTrash size={18} />
+                        </button>
+                      </>
+                    )}
 
                   </div>
 

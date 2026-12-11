@@ -66,6 +66,15 @@ const TaskDetailsModal = ({ isOpen, onClose, task }) => {
         <div className="space-y-5">
 
           <div>
+            <p className="text-sm text-gray-500">Project</p>
+            <p className="font-medium text-blue-600">
+              {task.project
+                ? `${task.project.projectId} - ${task.project.name}`
+                : "No project linked"}
+            </p>
+          </div>
+
+          <div>
             <p className="text-sm text-gray-500">Task Title</p>
             <h3 className="font-semibold text-gray-800">
               {task.title}
@@ -80,11 +89,6 @@ const TaskDetailsModal = ({ isOpen, onClose, task }) => {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-
-            <div>
-              <p className="text-sm text-gray-500">Department</p>
-              <p className="font-medium">{task.department}</p>
-            </div>
 
             <div>
               <p className="text-sm text-gray-500">Assigned To</p>

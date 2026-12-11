@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 const EditTaskModal = ({
@@ -6,13 +5,13 @@ const EditTaskModal = ({
   onClose,
   onSubmit,
   task,
-  employees,
-  departments,
+  projects = [],
+  employees = [],
 }) => {
   const [formData, setFormData] = useState({
+    project: "",
     title: "",
     description: "",
-    department: "",
     assignedTo: "",
     priority: "Medium",
     dueDate: "",
@@ -23,9 +22,9 @@ const EditTaskModal = ({
   useEffect(() => {
     if (task) {
       setFormData({
+        project: task.project?._id || task.project || "",
         title: task.title || "",
         description: task.description || "",
-        department: task.department || "",
         assignedTo: task.assignedTo?._id || task.assignedTo || "",
         priority: task.priority || "Medium",
         dueDate: task.dueDate
@@ -38,8 +37,22 @@ const EditTaskModal = ({
 
   if (!isOpen || !task) return null;
 
+  const selectedProject = projects.find((item) => item._id === formData.project);
+  const projectTeamMembers = selectedProject?.assignedTeam?.members || [];
+  const assignableUsers =
+    projectTeamMembers.length > 0 ? projectTeamMembers : employees;
+
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    if (name === "project") {
+      setFormData((prev) => ({
+        ...prev,
+        project: value,
+        assignedTo: "",
+      }));
+      return;
+    }
 
     setFormData((prev) => ({
       ...prev,
@@ -54,14 +67,10 @@ const EditTaskModal = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-
-      <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl bg-white p-6 shadow-xl">
-
+      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6 shadow-xl">
         {/* Header */}
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-gray-800">
-            Edit Task
-          </h2>
+          <h2 className="text-xl font-bold text-gray-800">Edit Task</h2>
 
           <button
             type="button"
@@ -73,12 +82,28 @@ const EditTaskModal = ({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Project */}
+          <div>
+            <label className="mb-1 block text-sm font-medium">Project</label>
+            <select
+              name="project"
+              value={formData.project}
+              onChange={handleChange}
+              required
+              className="w-full rounded-lg border p-2"
+            >
+              <option value="">Select Project</option>
+              {projects.map((project) => (
+                <option key={project._id} value={project._id}>
+                  {project.projectId} - {project.name}
+                </option>
+              ))}
+            </select>
+          </div>
 
           {/* Title */}
           <div>
-            <label className="mb-1 block text-sm font-medium">
-              Task Title
-            </label>
+            <label className="mb-1 block text-sm font-medium">Task Title</label>
 
             <input
               type="text"
@@ -105,31 +130,10 @@ const EditTaskModal = ({
             />
           </div>
 
-          {/* Department */}
-          <div>
-            <label className="mb-1 block text-sm font-medium">
-              Department
-            </label>
-
-            <select
-              name="department"
-              value={formData.department}
-              onChange={handleChange}
-              required
-              className="w-full rounded-lg border p-2"
-            >
-              {departments.map((dept) => (
-                <option key={dept} value={dept}>
-                  {dept}
-                </option>
-              ))}
-            </select>
-          </div>
-
           {/* Assigned Employee */}
           <div>
             <label className="mb-1 block text-sm font-medium">
-              Assign To
+              Assign Developer / Member
             </label>
 
             <select
@@ -139,11 +143,11 @@ const EditTaskModal = ({
               required
               className="w-full rounded-lg border p-2"
             >
-              <option value="">Select Employee</option>
+              <option value="">Select Team Member</option>
 
-              {employees.map((employee) => (
+              {assignableUsers.map((employee) => (
                 <option key={employee._id} value={employee._id}>
-                  {employee.name}
+                  {employee.name} ({employee.email})
                 </option>
               ))}
             </select>
@@ -151,9 +155,7 @@ const EditTaskModal = ({
 
           {/* Priority */}
           <div>
-            <label className="mb-1 block text-sm font-medium">
-              Priority
-            </label>
+            <label className="mb-1 block text-sm font-medium">Priority</label>
 
             <select
               name="priority"
@@ -170,9 +172,7 @@ const EditTaskModal = ({
 
           {/* Status */}
           <div>
-            <label className="mb-1 block text-sm font-medium">
-              Status
-            </label>
+            <label className="mb-1 block text-sm font-medium">Status</label>
 
             <select
               name="status"
@@ -189,9 +189,7 @@ const EditTaskModal = ({
 
           {/* Due Date */}
           <div>
-            <label className="mb-1 block text-sm font-medium">
-              Due Date
-            </label>
+            <label className="mb-1 block text-sm font-medium">Due Date</label>
 
             <input
               type="date"
@@ -205,7 +203,6 @@ const EditTaskModal = ({
 
           {/* Buttons */}
           <div className="flex justify-end gap-3 pt-3">
-
             <button
               type="button"
               onClick={onClose}
@@ -220,9 +217,7 @@ const EditTaskModal = ({
             >
               Update Task
             </button>
-
           </div>
-
         </form>
       </div>
     </div>

@@ -1,83 +1,83 @@
 const TaskFilters = ({
   search,
   setSearch,
+  projectFilter,
+  setProjectFilter,
+  projects = [],
   status,
   setStatus,
   priority,
   setPriority,
-  department,
-  setDepartment,
   openModal,
+  isAdmin = false,
 }) => {
   return (
-    <div className="bg-white shadow-md rounded-xl p-5 mb-6">
-
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-
+    <div className="mb-6 rounded-xl bg-white p-5 shadow-md">
+      <div
+        className={`grid grid-cols-1 gap-4 ${
+          isAdmin ? "md:grid-cols-5" : "md:grid-cols-4"
+        }`}
+      >
         {/* Search */}
-
         <input
           type="text"
-          placeholder="Search Task..."
+          placeholder="Search Task or Project..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="rounded-lg border px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
 
-        {/* Status */}
+        {/* Project Filter */}
+        <select
+          value={projectFilter}
+          onChange={(e) => setProjectFilter(e.target.value)}
+          className="rounded-lg border px-4 py-2"
+        >
+          <option value="All">All Projects</option>
+          {projects.map((project) => (
+            <option key={project._id} value={project._id}>
+              {project.projectId} - {project.name}
+            </option>
+          ))}
+        </select>
 
+        {/* Status */}
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          className="border rounded-lg px-4 py-2"
+          className="rounded-lg border px-4 py-2"
         >
-          <option value="">All Status</option>
+          <option value="All">All Status</option>
           <option value="Pending">Pending</option>
           <option value="In Progress">In Progress</option>
           <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
         </select>
 
         {/* Priority */}
-
         <select
           value={priority}
           onChange={(e) => setPriority(e.target.value)}
-          className="border rounded-lg px-4 py-2"
+          className="rounded-lg border px-4 py-2"
         >
-          <option value="">All Priority</option>
+          <option value="All">All Priority</option>
           <option value="Low">Low</option>
           <option value="Medium">Medium</option>
           <option value="High">High</option>
           <option value="Urgent">Urgent</option>
         </select>
 
-        {/* Department */}
-
-        <select
-          value={department}
-          onChange={(e) => setDepartment(e.target.value)}
-          className="border rounded-lg px-4 py-2"
-        >
-          <option value="">All Departments</option>
-          <option value="Housekeeping">Housekeeping</option>
-          <option value="Reception">Reception</option>
-          <option value="Maintenance">Maintenance</option>
-          <option value="Security">Security</option>
-          <option value="Laundry">Laundry</option>
-          <option value="Kitchen">Kitchen</option>
-        </select>
-
-        {/* Button */}
-
-        <button
-          onClick={openModal}
-          className="bg-blue-600 text-white rounded-lg px-4 py-2 hover:bg-blue-700"
-        >
-          + Add Task
-        </button>
-
+        {/* Add Task Button (Admin Only) */}
+        {isAdmin && (
+          <button
+            type="button"
+            onClick={openModal}
+            className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+          >
+            + Add Task
+          </button>
+        )}
       </div>
-
     </div>
   );
 };
